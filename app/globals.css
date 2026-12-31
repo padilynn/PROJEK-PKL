@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:       #080D14;
+  --surface:  #0F1623;
+  --card:     #131C2E;
+  --border:   #1A2540;
+  --border2:  #243050;
+  --primary:  #3B82F6;
+  --primary2: #2563EB;
+  --income:   #10B981;
+  --expense:  #F43F5E;
+  --muted:    #4B5A7A;
+  --subtle:   #2A3755;
+  --text:     #F0F4FF;
+  --text2:    #8B9FC5;
+  --text3:    #4B5A7A;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ── Focus ─────────────────────────────────── */
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ── Animations ────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.fade-up   { animation: fadeUp 0.4s cubic-bezier(0.16,1,0.3,1) forwards; }
+.fade-in   { animation: fadeIn 0.3s ease forwards; }
+.slide-right { animation: slideRight 0.3s ease forwards; }
+.scale-in  { animation: scaleIn 0.25s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+/* Stagger children */
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+
+/* ── Skeleton ───────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, var(--card) 25%, var(--border) 50%, var(--card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ── Glass card ─────────────────────────────── */
+.glass {
+  background: rgba(19, 28, 46, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+/* ── Gradient text ──────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #60A5FA, #A78BFA);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Responsive layouts ─────────────────────── */
+@media (max-width: 1100px) {
+  .stats-grid   { grid-template-columns: repeat(2, 1fr) !important; }
+  .rep-stats    { grid-template-columns: repeat(2, 1fr) !important; }
+  .rep-charts   { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 700px) {
+  .stats-grid   { grid-template-columns: 1fr 1fr !important; }
+  .cat-grid     { grid-template-columns: 1fr !important; }
+  .rep-stats    { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 600px) {
+  .prof-grid    { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 900px) {
+  .chart-grid   { grid-template-columns: 1fr !important; }
+  .chart-grid2  { grid-template-columns: 1fr !important; }
+}
+
+/* ── Spinner ────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.ft-spinner { animation: spin 0.7s linear infinite; }
+
+/* ── Recharts overrides ─────────────────────── */
+.recharts-tooltip-wrapper { outline: none !important; }
+.recharts-default-tooltip {
+  background: var(--card) !important;
+  border: 1px solid var(--border2) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4) !important;
 }
